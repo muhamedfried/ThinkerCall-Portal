@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test test/censor.test.ts test/calendar.test.ts",
+    "test": "node --test test/censor.test.ts test/calendar.test.ts test/format.test.ts",
     "test:flow": "node --test test/flow.test.ts"
   },
   "dependencies": {

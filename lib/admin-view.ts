@@ -1,6 +1,6 @@
 import 'server-only';
 import type { LeadRow } from '@/components/lead-table';
-import { fullName, money, place, when } from './format.ts';
+import { fullAddress, fullName, money, when } from './format.ts';
 import { isUnlocked, type Lead } from './leads.ts';
 import { ACTIVE_JOB, stageOf, type Tone } from './stages.ts';
 
@@ -18,7 +18,7 @@ export function review(l: Lead): { label: string; tone: Tone; button: string } {
 }
 export function row(l: Lead): LeadRow {
   const s = stageOf(l.stage), p = payment(l);
-  return { id: l.id, name: fullName(l), city: place(l), company: l.company, when: when(l.appt_at, l.timezone), stage: s.label, tone: s.tone, price: money(l.price_cents), pay: p.label, payTone: p.tone };
+  return { id: l.id, name: fullName(l), address: fullAddress(l), company: l.company, when: when(l.appt_at, l.timezone), stage: s.label, tone: s.tone, price: money(l.price_cents), pay: p.label, payTone: p.tone };
 }
 /** Locked, unlocked, adjuster, jobs: the four parts of a client's bar. */
 export function parts(leads: Lead[]) {
