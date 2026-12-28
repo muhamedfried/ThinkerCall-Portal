@@ -12,6 +12,7 @@ type Row = {
   audio_status: 'none' | 'processing' | 'review' | 'failed'; censored_path: string | null; duration: number; peaks_censored: number[]; created_at: string;
   lead_details: Details | null; clients?: { company: string } | null; rep?: { name: string } | null; lead_recordings?: Partial<Recording> | null;
 };
+
 /** Everything about a lead. Only the admin's pages get this. */
 export type Lead = Omit<Row, 'lead_details' | 'clients' | 'rep' | 'lead_recordings'> & Details & { company: string; rep_name: string | null; recording: Recording | null };
 export type Wave = { peaks: number[]; duration: number };
