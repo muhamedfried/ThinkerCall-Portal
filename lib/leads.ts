@@ -23,6 +23,7 @@ export type OpenLead = Pick<Lead, 'id' | 'source' | 'first_name' | 'last_name' |
 export type ClientLead = LockedLead | OpenLead;
 
 
+
 const LIST = '*, lead_details(*), clients!leads_client_id_fkey(company), rep:profiles!leads_rep_id_fkey(name)';
 function full({ lead_details, clients, rep, lead_recordings, ...l }: Row): Lead {
   if (!lead_details) throw new Error('This lead has no details.');
